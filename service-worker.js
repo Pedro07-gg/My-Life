@@ -7,5 +7,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Necessário para o Chrome permitir instalar como app
+  e.respondWith(
+    fetch(e.request).catch(() => new Response('Offline'))
+  );
 });
